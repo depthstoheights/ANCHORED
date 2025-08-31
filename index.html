@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchored - Building Your Theological Foundation (Complete Manual)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600;700&family=Caveat:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #1f2937;
+            background: #f9fafb;
+            font-size: 11pt;
+        }
+        
+        .page {
+            max-width: 8.5in;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Cover Page */
+        .cover-page {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 40px;
+            page-break-after: always;
+        }
+        
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat;
+            background-size: cover;
+        }
+        
+        .anchor-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .cover-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            z-index: 1;
+            position: relative;
+        }
+        
+        .cover-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.8em;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            z-index: 1;
+            position: relative;
+            letter-spacing: 2px;
+        }
+        
+        .cover-description {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            z-index: 1;
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .cover-author {
+            margin-top: 40px;
+            font-size: 1.3em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            z-index: 1;
+            position: relative;
+        }
+        
+        .cover-quote {
+            font-style: italic;
+            font-size: 1em;
+            margin-top: 20px;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+        
+        /* Content Styles */
+        .content-page {
+            padding: 0.75in;
+            min-height: 10in;
+            page-break-inside: avoid;
+        }
+        
+        .new-section {
+            page-break-before: always;
+            padding: 0.75in;
+        }
+        
+        /* Typography */
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            color: #1e3a8a;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #3b82f6;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            color: #2563eb;
+            font-size: 2em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-family: 'Inter', sans-serif;
+            color: #1e40af;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            page-break-after: avoid;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        /* Session Header */
+        .session-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 50px 40px;
+            margin: -0.75in -0.75in 30px -0.75in;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            page-break-after: avoid;
+        }
+        
+        .session-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #ec4899, #8b5cf6);
+        }
+        
+        .session-number {
+            font-family: 'Inter', sans-serif;
+            font-size: 1em;
+            letter-spacing: 3px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .session-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .session-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2em;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        /* I've Been There Box */
+        .been-there-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            border-left: 5px solid #f59e0b;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            position: relative;
+            font-style: italic;
+            color: #78350f;
+        }
+        
+        .been-there-box::before {
+            content: '💭 I\'VE BEEN THERE';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #d97706;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+        
+        .been-there-content {
+            margin-top: 10px;
+            font-size: 1.05em;
+            line-height: 1.8;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3em;
+        }
+        
+        /* Honest Questions Box */
+        .honest-questions {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 2px solid #3b82f6;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .honest-questions::before {
+            content: '🤔 HONEST QUESTIONS';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #2563eb;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .question-item {
+            color: #1e40af;
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .question-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 1.5em;
+            color: #3b82f6;
+        }
+        
+        /* Scripture Study Box */
+        .scripture-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-left: 5px solid #22c55e;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .scripture-box::before {
+            content: '📖 SCRIPTURE STUDY';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #16a34a;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .scripture-text {
+            font-style: italic;
+            color: #14532d;
+            font-size: 1.1em;
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid #22c55e;
+        }
+        
+        .scripture-ref {
+            text-align: right;
+            color: #15803d;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* Discussion Starter */
+        .discussion-starter {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            border: 2px solid #a855f7;
+        }
+        
+        .discussion-starter::before {
+            content: '💬 DISCUSSION STARTER';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #9333ea;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .discussion-question {
+            color: #6b21a8;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        /* Small Group Activity */
+        .group-activity {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            border: 2px solid #ef4444;
+        }
+        
+        .group-activity::before {
+            content: '👥 SMALL GROUP ACTIVITY';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #dc2626;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .activity-content {
+            margin-top: 15px;
+            color: #7f1d1d;
+        }
+        
+        /* Personal Reflection */
+        .personal-reflection {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border: 2px dashed #9ca3af;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .personal-reflection::before {
+            content: '✍️ PERSONAL REFLECTION';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #6b7280;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .reflection-prompt {
+            color: #374151;
+            font-style: italic;
+            margin: 15px 0;
+        }
+        
+        .reflection-lines {
+            border-bottom: 1px solid #d1d5db;
+            height: 30px;
+            margin: 10px 0;
+        }
+        
+        /* Take-Home Challenge */
+        .take-home {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+        }
+        
+        .take-home-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .take-home-content {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        /* Leader's Notes */
+        .leaders-note {
+            background: #f0f9ff;
+            border: 2px solid #0284c7;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .leaders-note::before {
+            content: '📋 LEADER\'S NOTE';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: white;
+            color: #0284c7;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+        }
+        
+        .leaders-content {
+            margin-top: 10px;
+            color: #075985;
+            font-size: 0.95em;
+        }
+        
+        /* Digging Deeper */
+        .digging-deeper {
+            background: #fafaf9;
+            border-left: 4px solid #71717a;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .digging-deeper-title {
+            color: #3f3f46;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .resource-list {
+            color: #52525b;
+            line-height: 1.8;
+        }
+        
+        .resource-list li {
+            margin: 8px 0;
+        }
+        
+        /* TOC */
+        .toc {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 20px;
+            padding: 35px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .toc-title {
+            font-family: 'Crimson Pro', serif;
+            color: #1e3a8a;
+            font-size: 2.2em;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3b82f6;
+        }
+        
+        .toc-item {
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .toc-item:hover {
+            border-left-color: #3b82f6;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .session-label {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            background: white;
+        }
+        
+        tr:hover {
+            background: #f9fafb;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+            line-height: 1.9;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Prayer Box */
+        .prayer-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .prayer-box::before {
+            content: '🙏';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 2em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .prayer-text {
+            font-style: italic;
+            color: #78350f;
+            line-height: 1.9;
+            margin-top: 20px;
+            font-size: 1.05em;
+        }
+        
+        /* Weekly Challenge */
+        .weekly-challenge {
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+        
+        .challenge-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .challenge-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid white;
+        }
+        
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.5em;
+            color: #cbd5e1;
+            page-break-after: avoid;
+        }
+        
+        /* Print Optimization */
+        @media print {
+            .cover-page {
+                height: 100vh;
+            }
+            
+            .new-section {
+                page-break-before: always;
+            }
+            
+            .session-header {
+                page-break-before: always;
+            }
+            
+            body {
+                font-size: 11pt;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- COVER PAGE -->
+        <div class="cover-page">
+            <div class="anchor-icon">⚓</div>
+            <h1 class="cover-title">ANCHORED</h1>
+            <p class="cover-subtitle">BUILDING YOUR THEOLOGICAL FOUNDATION</p>
+            <div class="cover-description">
+                An 8-Week Journey for Young Believers<br>
+                Leader's Guide & Participant Workbook Combined
+            </div>
+            <div class="cover-author">CLEON ALLEYNE</div>
+            <div class="cover-quote">
+                "I still have doubts. I still question. I am still wrestling with things in my life. But at the same time, I'm holding onto God one day at a time."
+            </div>
+        </div>
+        
+        <!-- TABLE OF CONTENTS -->
+        <div class="new-section">
+            <div class="toc">
+                <h2 class="toc-title">8-Week Journey Overview</h2>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 1</span> "Who Is God, Really?" - The Nature of God</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 2</span> "Jesus: More Than Just a Good Teacher" - Christology</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 3</span> "The Holy Spirit: Not Just a Feeling" - Pneumatology</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 4</span> "Can We Trust the Bible?" - Scripture & Authority</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 5</span> "How Am I Actually Saved?" - Salvation Theology</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 6</span> "What Is the Church For?" - Ecclesiology</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 7</span> "Why Christianity and Not Something Else?" - Apologetics</span>
+                </div>
+                
+                <div class="toc-item">
+                    <span><span class="session-label">SESSION 8</span> "What Happens Next?" - Eschatology & Christian Living</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INTRODUCTION -->
+        <div class="new-section">
+            <h1>Introduction: A Letter to Leaders and Participants</h1>
+            
+            <p>Dear friends,</p>
+            
+            <p>I need to be honest with you from the start. This isn't a manual written by someone who has all the answers. I'm Cleon Alleyne, and I still have doubts. I still question. I am still wrestling with things in my life. But at the same time, I'm holding onto God one day at a time.</p>
+            
+            <p>That's exactly why I wrote this manual.</p>
+            
+            <p>Too often, theological education feels like being handed certainties by people who seem to have never struggled. But that's not real life, and it's not real faith. Real faith is messy. It's full of questions. It sometimes feels like you're barely holding on. And somehow, in the midst of all that, God is still there, still working, still faithful.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I remember sitting in my room at 2 AM, staring at the ceiling, wondering if I was just talking to myself when I prayed. Was God even listening? Was He even real? These weren't the questions I was "supposed" to have as someone in ministry, but they were the questions that kept me awake. Maybe you've been there too.
+                </div>
+            </div>
+            
+            <h2>How This Manual Works</h2>
+            
+            <p>This is both a <strong>leader's guide</strong> and a <strong>participant workbook</strong>. If you're a pastor or small group leader, you'll find everything you need to guide discussions. If you're a participant, you have space to wrestle, question, and grow.</p>
+            
+            <h3>Each Session Contains:</h3>
+            <ul>
+                <li><strong>Leader's Section:</strong> Teaching outline, time management, difficult questions anticipated</li>
+                <li><strong>Core Teaching:</strong> Biblical foundation for the topic</li>
+                <li><strong>"I've Been There" Boxes:</strong> My personal struggles with these truths</li>
+                <li><strong>"Honest Questions":</strong> The questions we're often afraid to ask</li>
+                <li><strong>Scripture Study:</strong> Key passages to explore together</li>
+                <li><strong>Discussion Starters:</strong> Questions to get real conversation flowing</li>
+                <li><strong>Small Group Activities:</strong> Interactive learning exercises</li>
+                <li><strong>Personal Reflection:</strong> Space for individual processing</li>
+                <li><strong>Take-Home Challenge:</strong> Practical application for the week</li>
+            </ul>
+            
+            <h2>Ground Rules for the Journey</h2>
+            
+            <ol>
+                <li><strong>It's okay to not be okay.</strong> You don't need to pretend to have it all together.</li>
+                <li><strong>Questions are welcome.</strong> There are no "bad" questions here.</li>
+                <li><strong>Doubt doesn't disqualify you.</strong> Some of the strongest faith comes through doubt.</li>
+                <li><strong>We're in this together.</strong> Nobody has to wrestle alone.</li>
+                <li><strong>Grace over judgment.</strong> We're all figuring this out.</li>
+            </ol>
+            
+            <div class="prayer-box">
+                <div class="prayer-text">
+                    God, we come to You with our questions, our doubts, our struggles. We're not asking for easy answers, but for real encounter with You. Help us to be honest about where we are, hopeful about where we're going, and anchored in Your truth even when the waves are high. Give us courage to ask hard questions and wisdom to hear Your voice. Amen.
+                </div>
+            </div>
+            
+            <h2>A Note About Doubt</h2>
+            
+            <p>Throughout this manual, you'll notice I talk openly about doubt. That might surprise you in a theological foundation course. But here's what I've learned: doubt isn't the opposite of faith—it's often the growing pains of faith.</p>
+            
+            <p>When you doubt, you're taking your faith seriously enough to question it. You're refusing to settle for pat answers. You're insisting on a faith that can stand up to real life. That's not weakness; that's courage.</p>
+            
+            <p>So bring your doubts. Bring your questions. Bring your struggles. God is big enough to handle them all.</p>
+            
+            <p style="text-align: right; margin-top: 30px;">
+                <em>Holding on with you,</em><br>
+                <strong>Cleon Alleyne</strong>
+            </p>
+        </div>
+        
+        <!-- SESSION 1 - Who Is God, Really? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION ONE</div>
+                <div class="session-title">"Who Is God, Really?"</div>
+                <div class="session-subtitle">The Nature of God</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Help participants move beyond childhood concepts of God to a biblical understanding of His nature<br>
+                    <strong>Key Challenge:</strong> Many young adults are carrying distorted views of God from childhood or bad experiences<br>
+                    <strong>Prayer Focus:</strong> That participants would encounter God as He truly is, not as they've imagined Him
+                </div>
+            </div>
+            
+            <h2>Opening: Where We're Starting</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "What's your honest picture of God when you pray? Is He distant? Angry? Disappointed? Close your eyes and picture Him. What do you see?"
+                </div>
+            </div>
+            
+            <p>Let's be real: Most of us are carrying around pictures of God that are more influenced by our experiences than by Scripture. Maybe your dad was distant, so God feels distant. Maybe church was harsh, so God feels harsh. Maybe life has been hard, so God feels uncaring.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    For years, I pictured God as perpetually disappointed in me. Like a teacher who expected straight A's and I kept bringing home C's. Prayer felt like approaching the principal's office. It wasn't until I really studied who God says He is—not who I thought He was—that everything changed. But honestly? Sometimes that old picture still creeps back in.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: The God Who Is</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">If God is love, why does He seem angry in the Old Testament?</div>
+                <div class="question-item">How can God be three persons but one God? (Does the Trinity even make sense?)</div>
+                <div class="question-item">Is God distant or personal? Can He be both?</div>
+                <div class="question-item">Why doesn't God just show Himself clearly?</div>
+                <div class="question-item">If God knows everything, are my choices real?</div>
+            </div>
+            
+            <h3>1. God's Character: More Complex Than We Think</h3>
+            
+            <p>We love simple categories. God is either loving OR just. Either merciful OR holy. But Scripture presents a God who is all of these things simultaneously, perfectly, without contradiction.</p>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "The Lord, the Lord, the compassionate and gracious God, slow to anger, abounding in love and faithfulness, maintaining love to thousands, and forgiving wickedness, rebellion and sin. Yet he does not leave the guilty unpunished..."
+                </div>
+                <div class="scripture-ref">- Exodus 34:6-7</div>
+            </div>
+            
+            <p>Notice: In the same breath, God describes Himself as abounding in love AND not leaving the guilty unpunished. How? Because perfect love includes justice. A God who didn't care about evil wouldn't be loving—He'd be indifferent.</p>
+            
+            <h3>2. The Trinity: Not a Math Problem</h3>
+            
+            <p>One God. Three persons. Our brains short-circuit because we're trying to fit God into our categories. But here's what helped me:</p>
+            
+            <table>
+                <tr>
+                    <th>What Trinity is NOT</th>
+                    <th>What Trinity IS</th>
+                </tr>
+                <tr>
+                    <td>Three gods working together</td>
+                    <td>One God in three persons</td>
+                </tr>
+                <tr>
+                    <td>One God wearing three masks</td>
+                    <td>Three distinct persons, same essence</td>
+                </tr>
+                <tr>
+                    <td>A contradiction</td>
+                    <td>A mystery beyond full comprehension</td>
+                </tr>
+                <tr>
+                    <td>Made up by the church</td>
+                    <td>Revealed throughout Scripture</td>
+                </tr>
+            </table>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "In the beginning was the Word, and the Word was with God, and the Word was God."
+                </div>
+                <div class="scripture-ref">- John 1:1</div>
+            </div>
+            
+            <p>Jesus (the Word) was WITH God and WAS God. Not either/or. Both/and. This is beyond our experience, but not beyond reality.</p>
+            
+            <h3>3. God's Attributes: What He's Really Like</h3>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Attribute Matching</strong><br>
+                    Match these attributes with their meanings and discuss which ones surprise you:
+                    <ul>
+                        <li>Omniscient - All-knowing (even your thoughts)</li>
+                        <li>Omnipresent - Everywhere at once (you can't escape Him)</li>
+                        <li>Omnipotent - All-powerful (nothing is impossible)</li>
+                        <li>Immutable - Unchanging (same yesterday, today, forever)</li>
+                        <li>Transcendent - Beyond creation (bigger than we can imagine)</li>
+                        <li>Immanent - Near and involved (closer than your breath)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>4. Why God Seems Hidden</h3>
+            
+            <p>This is the big one, isn't it? If God wants a relationship with us, why doesn't He just show up?</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I used to pray, "God, just write it in the sky! Show me a miracle! Make it obvious!" The silence was deafening. I thought His hiddenness meant He didn't care. But then I realized: if God showed Himself in undeniable power, we'd have no choice but to believe. And God wants love, not coercion. He reveals enough for those who want to find Him, but not so much that we're forced to.
+                </div>
+            </div>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "You will seek me and find me when you seek me with all your heart."
+                </div>
+                <div class="scripture-ref">- Jeremiah 29:13</div>
+            </div>
+            
+            <h2>Dealing with Difficult Questions</h2>
+            
+            <h3>"Why does God seem different in the Old vs. New Testament?"</h3>
+            
+            <p>He doesn't. We're seeing different situations, not a different God. The same Jesus who said "love your enemies" also flipped tables in the temple. The same God who destroyed in the flood also saved Noah. Context matters.</p>
+            
+            <h3>"If God is good, why is there evil?"</h3>
+            
+            <p>Free will. God wanted lovers, not robots. Love requires choice. Choice allows for rejection. Rejection of God is evil. God permits what He could prevent because the alternative—no free will—means no real love.</p>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">How has your view of God been shaped by your experiences rather than Scripture?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">What aspect of God's character do you struggle to believe or accept?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">Where have you seen God's true character in your life recently?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Each day, read one Psalm about God's character (start with Psalms 8, 19, 23, 46, 90, 103, 139). Write down one thing you learn about God that surprises you or challenges your current view of Him. Share one discovery with a friend.
+                </div>
+            </div>
+            
+            <h2>Going Deeper</h2>
+            
+            <div class="digging-deeper">
+                <div class="digging-deeper-title">Resources for Further Study</div>
+                <ul class="resource-list">
+                    <li><strong>Books:</strong> "The Knowledge of the Holy" by A.W. Tozer</li>
+                    <li><strong>Video:</strong> The Bible Project - "Character of God" series</li>
+                    <li><strong>Podcast:</strong> "Ask NT Wright Anything" - Episodes on God's nature</li>
+                    <li><strong>Scripture Memory:</strong> Psalm 103:8-14</li>
+                </ul>
+            </div>
+            
+            <div class="prayer-box">
+                <div class="prayer-text">
+                    God, forgive us for the small boxes we've tried to put You in. Forgive us for creating You in our image instead of remembering we're made in Yours. Show us who You really are. Heal the distorted pictures we carry. Give us eyes to see Your love, Your justice, Your holiness, Your mercy—all perfectly balanced in who You are. We're still learning, still growing, still discovering. Be patient with us. Amen.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 2 - Jesus: More Than Just a Good Teacher -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION TWO</div>
+                <div class="session-title">"Jesus: More Than Just a Good Teacher"</div>
+                <div class="session-subtitle">Christology</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Move beyond "Sunday School Jesus" to understand who Jesus really claimed to be and why it matters<br>
+                    <strong>Key Challenge:</strong> Many see Jesus as just a moral teacher, missing His radical claims to deity<br>
+                    <strong>Prayer Focus:</strong> For fresh revelation of who Jesus is and what His life, death, and resurrection mean personally
+                </div>
+            </div>
+            
+            <h2>Opening: The Jesus Everyone Likes vs. The Jesus Who Is</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "What's the biggest objection to Jesus you've heard from friends, professors, or online? How did it make you feel about your faith?"
+                </div>
+            </div>
+            
+            <p>Everyone likes the idea of Jesus. Gandhi admired Him. Muslims honor Him as a prophet. Atheists often respect His moral teachings. But the real Jesus—the one who claimed to be God, who said He was the only way to the Father—that Jesus is controversial.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    My university professor said Jesus was just another revolutionary teacher whose followers made Him into a god. I sat there, feeling my faith crumble, unable to defend what I believed. That night, I had to decide: was Jesus who He said He was, or had I been deceived? That crisis led me to actually investigate the claims of Christ instead of just inheriting them. The evidence surprised me.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: The Scandal of the Incarnation</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">Was Jesus really God or just a great moral teacher?</div>
+                <div class="question-item">Why did Jesus have to die? Couldn't God just forgive sin?</div>
+                <div class="question-item">What about other religions that have good moral teachers?</div>
+                <div class="question-item">How do we know the Gospel accounts are reliable?</div>
+                <div class="question-item">Did Jesus really rise from the dead, or is that metaphorical?</div>
+            </div>
+            
+            <h3>1. The Claims of Christ: No Room for "Just a Good Teacher"</h3>
+            
+            <p>C.S. Lewis put it best: Jesus was either a liar, a lunatic, or Lord. He didn't leave us the option of "just a good teacher." Good teachers don't claim to be God.</p>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Very truly I tell you, before Abraham was born, I am!"
+                </div>
+                <div class="scripture-ref">- John 8:58</div>
+            </div>
+            
+            <p>Jesus used the divine name "I AM" (Exodus 3:14) for Himself. The Jewish leaders tried to stone Him because they understood exactly what He was claiming—to be God.</p>
+            
+            <h3>2. Why the Cross? The Problem We Don't Want to Admit</h3>
+            
+            <p>Modern people ask, "Why couldn't God just forgive? Why the bloody cross?" But that assumes sin is no big deal. Imagine a judge letting a murderer go free because "I forgive you." That's not justice—it's injustice.</p>
+            
+            <table>
+                <tr>
+                    <th>The Problem</th>
+                    <th>God's Dilemma</th>
+                    <th>The Cross Solution</th>
+                </tr>
+                <tr>
+                    <td>Sin deserves judgment</td>
+                    <td>God is perfectly just</td>
+                    <td>Jesus takes our judgment</td>
+                </tr>
+                <tr>
+                    <td>We can't save ourselves</td>
+                    <td>God loves us</td>
+                    <td>Jesus saves us</td>
+                </tr>
+                <tr>
+                    <td>Death is sin's consequence</td>
+                    <td>God is life itself</td>
+                    <td>Jesus defeats death</td>
+                </tr>
+            </table>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I used to think the cross was cosmic child abuse—God killing His Son to appease His anger. Then someone explained: Jesus IS God. God didn't send someone else to die; He came Himself. The Judge stepped down from the bench and took the penalty He had to pronounce. That changed everything for me.
+                </div>
+            </div>
+            
+            <h3>3. The Resurrection: Everything Hinges on This</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "And if Christ has not been raised, our preaching is useless and so is your faith."
+                </div>
+                <div class="scripture-ref">- 1 Corinthians 15:14</div>
+            </div>
+            
+            <p>Paul doesn't say "it would be sad" if the resurrection didn't happen. He says our faith would be USELESS. Why? Because if Jesus didn't rise, He's not who He claimed to be.</p>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Evidence for the Resurrection</strong><br>
+                    Discuss these historical facts that even skeptical scholars accept:
+                    <ul>
+                        <li>Jesus died by crucifixion</li>
+                        <li>His tomb was found empty</li>
+                        <li>His disciples believed they saw Him alive</li>
+                        <li>Paul (enemy of Christians) converted after claiming to see Jesus</li>
+                        <li>James (skeptical brother) became a believer after Jesus' death</li>
+                    </ul>
+                    Question: What explanation makes the most sense of these facts?
+                </div>
+            </div>
+            
+            <h3>4. Jesus vs. Other Religious Leaders</h3>
+            
+            <p>This is sensitive, but important. What makes Jesus unique?</p>
+            
+            <ul>
+                <li><strong>Buddha:</strong> Pointed to enlightenment. Jesus said "I am the light."</li>
+                <li><strong>Muhammad:</strong> Claimed to be a prophet. Jesus claimed to be God.</li>
+                <li><strong>Confucius:</strong> Offered wisdom. Jesus said "I am the truth."</li>
+                <li><strong>Moses:</strong> Delivered the law. Jesus said "I fulfill the law."</li>
+            </ul>
+            
+            <p>Jesus didn't point to the way—He claimed to BE the way.</p>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">What does Jesus' sacrifice mean to you personally—not theologically, but in your actual life?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">Which of Jesus' claims do you find hardest to accept or explain?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Read through the Gospel of Mark (it's short!) in one or two sittings. Mark presents Jesus in action. Write down every claim Jesus makes about Himself. Then share one thing about Jesus with a friend this week—especially something that surprised you.
+                </div>
+            </div>
+            
+            <div class="weekly-challenge">
+                <div class="challenge-title">Weekly Application</div>
+                <div class="challenge-item">Day 1-2: Read Mark 1-8 (Who do people say Jesus is?)</div>
+                <div class="challenge-item">Day 3-4: Read Mark 9-16 (Who does Jesus say He is?)</div>
+                <div class="challenge-item">Day 5: List Jesus' claims about Himself</div>
+                <div class="challenge-item">Day 6: Share one discovery with a friend</div>
+                <div class="challenge-item">Day 7: Pray about what Jesus' identity means for your life</div>
+            </div>
+        </div>
+        
+        <!-- SESSION 3 - The Holy Spirit: Not Just a Feeling -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION THREE</div>
+                <div class="session-title">"The Holy Spirit: Not Just a Feeling"</div>
+                <div class="session-subtitle">Pneumatology</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Demystify the Holy Spirit and help participants understand His role in their daily lives<br>
+                    <strong>Key Challenge:</strong> Confusion between emotions and the Spirit's work; fear of the supernatural<br>
+                    <strong>Prayer Focus:</strong> For genuine encounter with the Holy Spirit beyond just theological knowledge
+                </div>
+            </div>
+            
+            <h2>Opening: The Forgotten Person of the Trinity</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "When you hear 'Holy Spirit,' what comes to mind? Speaking in tongues? A warm feeling? Something weird that happens in 'those' churches? Be honest."
+                </div>
+            </div>
+            
+            <p>The Holy Spirit might be the most misunderstood person of the Trinity. Some churches act like He doesn't exist. Others blame everything on Him. Most of us? We're just confused.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I grew up in a church where the Holy Spirit was basically ignored. Then I visited a Pentecostal service where people were falling over and speaking in tongues. I was terrified. Was I missing something? Was everyone else faking it? For years, I didn't know what was real, what was emotion, and what was actually the Spirit. I'm still learning, but I've discovered the Spirit is both more normal and more supernatural than I expected.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: The Spirit Who Is With Us</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">Is the Holy Spirit a force or a person?</div>
+                <div class="question-item">How do I know if it's the Spirit or just my emotions?</div>
+                <div class="question-item">What about spiritual gifts? Are they still for today?</div>
+                <div class="question-item">Why don't I feel the Spirit like others seem to?</div>
+                <div class="question-item">Can I grieve or lose the Holy Spirit?</div>
+            </div>
+            
+            <h3>1. The Spirit Is a Person, Not a Force</h3>
+            
+            <p>The Holy Spirit isn't an "it" or a mystical energy. He's a person with intellect, emotions, and will.</p>
+            
+            <table>
+                <tr>
+                    <th>The Spirit...</th>
+                    <th>Scripture</th>
+                    <th>What This Means</th>
+                </tr>
+                <tr>
+                    <td>Teaches</td>
+                    <td>John 14:26</td>
+                    <td>He has intellect</td>
+                </tr>
+                <tr>
+                    <td>Can be grieved</td>
+                    <td>Ephesians 4:30</td>
+                    <td>He has emotions</td>
+                </tr>
+                <tr>
+                    <td>Distributes gifts</td>
+                    <td>1 Corinthians 12:11</td>
+                    <td>He has will</td>
+                </tr>
+                <tr>
+                    <td>Intercedes for us</td>
+                    <td>Romans 8:26</td>
+                    <td>He acts personally</td>
+                </tr>
+            </table>
+            
+            <h3>2. What the Spirit Actually Does</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "But when he, the Spirit of truth, comes, he will guide you into all the truth. He will not speak on his own; he will speak only what he hears, and he will tell you what is yet to come."
+                </div>
+                <div class="scripture-ref">- John 16:13</div>
+            </div>
+            
+            <p>The Spirit's main job? Point to Jesus and transform us to be like Him. Here's what He does:</p>
+            
+            <ul>
+                <li><strong>Convicts of sin</strong> - That uncomfortable feeling when you know you've messed up</li>
+                <li><strong>Regenerates</strong> - Makes you spiritually alive when you believe</li>
+                <li><strong>Indwells</strong> - Lives in you permanently</li>
+                <li><strong>Seals</strong> - Marks you as God's possession</li>
+                <li><strong>Fills</strong> - Empowers for service and witness</li>
+                <li><strong>Produces fruit</strong> - Love, joy, peace, patience, etc. (Galatians 5:22-23)</li>
+                <li><strong>Gives gifts</strong> - Abilities for building up the church</li>
+            </ul>
+            
+            <h3>3. Spirit vs. Emotions: How to Tell the Difference</h3>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I used to think every goosebump in worship was the Holy Spirit. Then I got the same feeling at a concert. Was the Spirit at the concert too? Maybe, but I learned that not every emotional high is spiritual, and not every spiritual moment is emotional. The Spirit often works in the quiet, in the mundane, in the moments we don't even notice.
+                </div>
+            </div>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Discernment Practice</strong><br>
+                    How to test if something is from the Spirit:
+                    <ul>
+                        <li>Does it align with Scripture? The Spirit never contradicts the Word</li>
+                        <li>Does it exalt Jesus? The Spirit always points to Christ</li>
+                        <li>Does it produce godly fruit? Look at the outcomes</li>
+                        <li>Does it build up the church? The Spirit unifies, not divides</li>
+                        <li>Is there confirmation? The Spirit often confirms through others</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>4. Spiritual Gifts: The Controversy We Can't Avoid</h3>
+            
+            <p>Churches divide over this, but let's look at what Scripture actually says:</p>
+            
+            <table>
+                <tr>
+                    <th>The Gift</th>
+                    <th>What It Is</th>
+                    <th>Still Today?</th>
+                </tr>
+                <tr>
+                    <td>Prophecy</td>
+                    <td>Speaking God's message</td>
+                    <td>Debated*</td>
+                </tr>
+                <tr>
+                    <td>Teaching</td>
+                    <td>Explaining truth clearly</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Service</td>
+                    <td>Meeting practical needs</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Encouragement</td>
+                    <td>Building others up</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Giving</td>
+                    <td>Generous sharing</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Leadership</td>
+                    <td>Guiding others well</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Mercy</td>
+                    <td>Compassionate care</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td>Tongues</td>
+                    <td>Speaking in languages</td>
+                    <td>Debated*</td>
+                </tr>
+                <tr>
+                    <td>Healing</td>
+                    <td>Physical restoration</td>
+                    <td>Debated*</td>
+                </tr>
+            </table>
+            
+            <p>*Some believe these ceased with the apostles; others believe they continue. What matters most? Love (1 Corinthians 13).</p>
+            
+            <h3>5. Being Filled vs. Being Indwelt</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Do not get drunk on wine, which leads to debauchery. Instead, be filled with the Spirit."
+                </div>
+                <div class="scripture-ref">- Ephesians 5:18</div>
+            </div>
+            
+            <p>Every believer is indwelt (the Spirit lives in you), but we're commanded to be filled (controlled and empowered by Him). It's the difference between having a roommate and letting them influence every part of your life.</p>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">Where have you seen the Holy Spirit work in your life that wasn't just emotion?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">What spiritual gift might God have given you? How could you use it?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Each morning this week, before you check your phone, spend 5 minutes in silence asking the Holy Spirit to fill you for the day. Don't force anything—just be still and available. Journal any impressions, convictions, or peace you experience. At week's end, reflect on how this practice affected your days.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 4 - Can We Trust the Bible? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION FOUR</div>
+                <div class="session-title">"Can We Trust the Bible?"</div>
+                <div class="session-subtitle">Scripture & Authority</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Build confidence in Scripture's reliability while addressing honest doubts<br>
+                    <strong>Key Challenge:</strong> Many young adults have heard the Bible is outdated, contradictory, or unreliable<br>
+                    <strong>Prayer Focus:</strong> For renewed trust in God's Word and wisdom in interpretation
+                </div>
+            </div>
+            
+            <h2>Opening: The Book That Started It All</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "What's the hardest thing about the Bible for you to accept or explain? The violence? The miracles? The cultural stuff? Let's name it."
+                </div>
+            </div>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    My college roommate asked me, "How can you base your life on a book written by ancient goat herders?" I didn't have an answer. I'd never questioned if the Bible was reliable—I just assumed it was. That conversation sent me into a crisis. Could I actually trust this book? Were there errors? Contradictions? After months of research, I came out with stronger faith, but it was a journey. Maybe you're on that journey too.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: Why This Book Is Different</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">How do we know the Bible we have is accurate?</div>
+                <div class="question-item">What about contradictions?</div>
+                <div class="question-item">Why these 66 books and not others?</div>
+                <div class="question-item">How literally should we take it?</div>
+                <div class="question-item">What about the violent or weird parts?</div>
+            </div>
+            
+            <h3>1. The Manuscript Evidence: Better Than You Think</h3>
+            
+            <p>Compare the Bible to other ancient texts:</p>
+            
+            <table>
+                <tr>
+                    <th>Ancient Text</th>
+                    <th>Written</th>
+                    <th>Earliest Copy</th>
+                    <th>Time Gap</th>
+                    <th># of Copies</th>
+                </tr>
+                <tr>
+                    <td>Homer's Iliad</td>
+                    <td>800 BC</td>
+                    <td>400 BC</td>
+                    <td>400 years</td>
+                    <td>1,800+</td>
+                </tr>
+                <tr>
+                    <td>Caesar's Wars</td>
+                    <td>50 BC</td>
+                    <td>900 AD</td>
+                    <td>950 years</td>
+                    <td>10</td>
+                </tr>
+                <tr>
+                    <td>Plato's Works</td>
+                    <td>380 BC</td>
+                    <td>900 AD</td>
+                    <td>1,280 years</td>
+                    <td>210</td>
+                </tr>
+                <tr>
+                    <td>New Testament</td>
+                    <td>50-90 AD</td>
+                    <td>125 AD</td>
+                    <td>35-40 years</td>
+                    <td>25,000+</td>
+                </tr>
+            </table>
+            
+            <p>If we can't trust the Bible's transmission, we can't trust any ancient document.</p>
+            
+            <h3>2. Dealing with "Contradictions"</h3>
+            
+            <p>Most alleged contradictions fall into these categories:</p>
+            
+            <ul>
+                <li><strong>Different perspectives</strong> - Like witnesses describing an accident from different angles</li>
+                <li><strong>Different purposes</strong> - Matthew wrote for Jews, Luke for Gentiles</li>
+                <li><strong>Different literary styles</strong> - Poetry vs. history vs. prophecy</li>
+                <li><strong>Translation issues</strong> - Some nuances are lost in English</li>
+                <li><strong>Cultural context</strong> - We're reading through 21st-century Western eyes</li>
+            </ul>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Contradiction Investigation</strong><br>
+                    Look at these common "contradictions" and discuss explanations:
+                    <ul>
+                        <li>How many angels at Jesus' tomb? (Matthew 28:2 vs. John 20:12)</li>
+                        <li>What did the centurion say? (Matthew 27:54 vs. Luke 23:47)</li>
+                        <li>When did Jesus cleanse the temple? (John 2 vs. Matthew 21)</li>
+                    </ul>
+                    Remember: Different doesn't mean contradictory.
+                </div>
+            </div>
+            
+            <h3>3. Why These 66 Books? (The Canon)</h3>
+            
+            <p>The church didn't choose the canon; they recognized it. Criteria used:</p>
+            
+            <ol>
+                <li><strong>Apostolic</strong> - Written by apostles or their associates</li>
+                <li><strong>Orthodox</strong> - Consistent with known truth</li>
+                <li><strong>Universal</strong> - Accepted by churches everywhere</li>
+                <li><strong>Inspired</strong> - Bears the marks of divine authorship</li>
+            </ol>
+            
+            <h3>4. How to Read the Bible Well</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness."
+                </div>
+                <div class="scripture-ref">- 2 Timothy 3:16</div>
+            </div>
+            
+            <p>Key principles for interpretation:</p>
+            
+            <ul>
+                <li><strong>Context is king</strong> - Never read a verse in isolation</li>
+                <li><strong>Scripture interprets Scripture</strong> - Clear passages explain unclear ones</li>
+                <li><strong>Genre matters</strong> - Don't read poetry as history</li>
+                <li><strong>Original audience</strong> - What did it mean to them?</li>
+                <li><strong>Timeless truth</strong> - What principle applies today?</li>
+            </ul>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I used to open my Bible randomly, point to a verse, and think God was speaking directly to my situation. Then I landed on "Judas went and hanged himself" followed by "Go and do likewise." That's when I realized context matters! The Bible is God's Word, but we need to read it responsibly, not like a magic 8-ball.
+                </div>
+            </div>
+            
+            <h3>5. The Hard Parts: Violence, Slavery, Women</h3>
+            
+            <p>Let's not pretend these aren't difficult. Some principles:</p>
+            
+            <ul>
+                <li><strong>Progressive revelation</strong> - God revealed truth gradually</li>
+                <li><strong>Descriptive vs. prescriptive</strong> - Not everything described is prescribed</li>
+                <li><strong>Cultural accommodation</strong> - God worked within cultures to transform them</li>
+                <li><strong>The trajectory principle</strong> - See where Scripture is heading (toward freedom, equality, justice)</li>
+            </ul>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">What part of the Bible do you avoid? Why?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">How would your life change if you really believed the Bible was God's Word?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Choose one book of the Bible you've never read completely (try James—it's short and practical). Read it through in one sitting, then read it again slowly over the week. Note what surprises you, challenges you, or confuses you. Share one discovery with the group next week.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 5 - How Am I Actually Saved? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION FIVE</div>
+                <div class="session-title">"How Am I Actually Saved?"</div>
+                <div class="session-subtitle">Salvation Theology</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Clarify the gospel and address confusion about faith, works, and assurance<br>
+                    <strong>Key Challenge:</strong> Many young believers are unsure if they're "really saved" or fear losing salvation<br>
+                    <strong>Prayer Focus:</strong> For assurance of salvation and freedom from performance-based faith
+                </div>
+            </div>
+            
+            <h2>Opening: The Question That Keeps You Up at Night</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "If someone asked you, 'How do you know you're really saved?' what would you honestly say? Not the Sunday School answer—your real answer."
+                </div>
+            </div>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I got "saved" at least 20 times growing up. Every altar call, every camp, every time I messed up—I'd pray the prayer again, just to be sure. I was terrified that maybe I hadn't done it right, hadn't been sincere enough, hadn't really meant it. Living with that uncertainty was exhausting. Maybe you know that feeling—wondering if you're really in or if you've been fooling yourself.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: The Gospel Made Clear</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">Is faith enough or do I need to do good works too?</div>
+                <div class="question-item">Can I lose my salvation if I mess up badly?</div>
+                <div class="question-item">What's the difference between being saved and being sanctified?</div>
+                <div class="question-item">How do I know if I'm really saved?</div>
+                <div class="question-item">What if I don't feel saved?</div>
+            </div>
+            
+            <h3>1. The Gospel in Four Words</h3>
+            
+            <p>Sometimes we make the gospel so complicated that we miss its beautiful simplicity:</p>
+            
+            <table>
+                <tr>
+                    <th>GOD</th>
+                    <th>SIN</th>
+                    <th>JESUS</th>
+                    <th>RESPONSE</th>
+                </tr>
+                <tr>
+                    <td>Holy, loving, just Creator</td>
+                    <td>Our rebellion separates us</td>
+                    <td>Bridges the gap through His death and resurrection</td>
+                    <td>Trust and follow Him</td>
+                </tr>
+            </table>
+            
+            <h3>2. Grace vs. Works: The Eternal Confusion</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God—not by works, so that no one can boast. For we are God's handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do."
+                </div>
+                <div class="scripture-ref">- Ephesians 2:8-10</div>
+            </div>
+            
+            <p>Notice the order: Saved BY grace THROUGH faith FOR good works. Not BY good works.</p>
+            
+            <p>Think of it this way:</p>
+            <ul>
+                <li>Works don't earn salvation (that's legalism)</li>
+                <li>But saved people do good works (that's transformation)</li>
+                <li>If there's no life change, we should ask if there was real heart change</li>
+            </ul>
+            
+            <h3>3. Justification vs. Sanctification</h3>
+            
+            <p>This distinction changed my life when I finally understood it:</p>
+            
+            <table>
+                <tr>
+                    <th>Justification</th>
+                    <th>Sanctification</th>
+                </tr>
+                <tr>
+                    <td>Declared righteous</td>
+                    <td>Becoming righteous</td>
+                </tr>
+                <tr>
+                    <td>Instant event</td>
+                    <td>Lifelong process</td>
+                </tr>
+                <tr>
+                    <td>Legal standing before God</td>
+                    <td>Practical living for God</td>
+                </tr>
+                <tr>
+                    <td>You ARE saved</td>
+                    <td>You're BEING saved</td>
+                </tr>
+                <tr>
+                    <td>Cannot be lost</td>
+                    <td>Can have setbacks</td>
+                </tr>
+            </table>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    Here's what freed me: realizing that my justification (right standing with God) was complete the moment I believed, but my sanctification (becoming like Jesus) is ongoing. When I mess up, it doesn't mean I've lost my salvation—it means I'm still in process. God isn't surprised by my struggles. He knew what He was getting when He saved me.
+                </div>
+            </div>
+            
+            <h3>4. Assurance: How Can I Know?</h3>
+            
+            <p>John wrote an entire letter to help us know we have eternal life (1 John 5:13). Here are the signs:</p>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Assurance Checklist from 1 John</strong><br>
+                    Not a test to pass, but evidence to look for:
+                    <ul>
+                        <li>Do you believe Jesus is the Son of God? (5:1)</li>
+                        <li>Do you have a desire to obey God, even if imperfectly? (2:3)</li>
+                        <li>Do you love other believers? (3:14)</li>
+                        <li>Does sin bother you when you commit it? (3:9)</li>
+                        <li>Do you sense the Holy Spirit in your life? (4:13)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>5. What About Losing Salvation?</h3>
+            
+            <p>This terrifies many believers. Let's look at what Jesus said:</p>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "My sheep listen to my voice; I know them, and they follow me. I give them eternal life, and they shall never perish; no one will snatch them out of my hand. My Father, who has given them to me, is greater than all; no one can snatch them out of my Father's hand."
+                </div>
+                <div class="scripture-ref">- John 10:27-29</div>
+            </div>
+            
+            <p>You're held by both Jesus AND the Father. Your grip might fail, but theirs won't.</p>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">Write out your salvation testimony—when and how did you come to faith?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">What makes you doubt your salvation? What would help you have assurance?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Write out your testimony in one page—not the "churchy" version, but your real story. Include your doubts, your struggles, and how God met you. Then share it with someone this week. You never know who needs to hear that God saves imperfect people.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 6 - What Is the Church For? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION SIX</div>
+                <div class="session-title">"What Is the Church For?"</div>
+                <div class="session-subtitle">Ecclesiology</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Help participants understand why church matters when many are leaving it<br>
+                    <strong>Key Challenge:</strong> Church hurt, hypocrisy, and "I can worship God anywhere" mentality<br>
+                    <strong>Prayer Focus:</strong> For healing from church hurt and renewed vision for biblical community
+                </div>
+            </div>
+            
+            <h2>Opening: The Elephant in the Room</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "Be honest: If you could follow Jesus without going to church, would you? Why or why not?"
+                </div>
+            </div>
+            
+            <p>Let's admit it: Church is messy. It's full of hypocrites, politics, and people who hurt each other. Many of you have been burned by church. Some of you are only here because someone dragged you. I get it.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I almost quit church completely. I was tired of the fakeness, the judgment, the way we talked about love but practiced exclusion. I watched a church split over carpet color while ignoring the homeless outside. I thought, "I can follow Jesus better without these people." But then I realized: if church is Jesus' bride, and I love Jesus, I can't hate His bride. She might be a mess, but she's His mess. And honestly? I'm part of the mess too.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: Why We Can't Do This Alone</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">Can't I just have a relationship with God without church?</div>
+                <div class="question-item">Why is church so full of hypocrites?</div>
+                <div class="question-item">What's the difference between the church and a building?</div>
+                <div class="question-item">How do I find a good church?</div>
+                <div class="question-item">What do I do with church hurt?</div>
+            </div>
+            
+            <h3>1. What Church Actually Is (And Isn't)</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "And I tell you that you are Peter, and on this rock I will build my church, and the gates of Hades will not overcome it."
+                </div>
+                <div class="scripture-ref">- Matthew 16:18</div>
+            </div>
+            
+            <p>Notice: Jesus said "I will build MY church." It's His project, His people, His plan.</p>
+            
+            <table>
+                <tr>
+                    <th>Church IS...</th>
+                    <th>Church IS NOT...</th>
+                </tr>
+                <tr>
+                    <td>People, not a place</td>
+                    <td>A building</td>
+                </tr>
+                <tr>
+                    <td>A family of believers</td>
+                    <td>A social club</td>
+                </tr>
+                <tr>
+                    <td>The body of Christ</td>
+                    <td>Perfect people</td>
+                </tr>
+                <tr>
+                    <td>A hospital for sinners</td>
+                    <td>A museum for saints</td>
+                </tr>
+                <tr>
+                    <td>Called to be different</td>
+                    <td>Isolated from the world</td>
+                </tr>
+            </table>
+            
+            <h3>2. Why You Can't Do Faith Alone</h3>
+            
+            <p>The New Testament uses "one another" 59 times. You can't "one another" yourself:</p>
+            
+            <ul>
+                <li>Love one another (John 13:34)</li>
+                <li>Encourage one another (1 Thessalonians 5:11)</li>
+                <li>Bear one another's burdens (Galatians 6:2)</li>
+                <li>Confess to one another (James 5:16)</li>
+                <li>Serve one another (Galatians 5:13)</li>
+                <li>Forgive one another (Ephesians 4:32)</li>
+            </ul>
+            
+            <p>Christianity isn't a solo sport. It's a team sport where everyone plays hurt.</p>
+            
+            <h3>3. Dealing with Church Hurt</h3>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    A pastor once told me I was "too much" - too many questions, too much doubt, too much honesty. It crushed me. I spent months angry at God because of what His people did. But here's what I learned: hurting people hurt people. That pastor was probably hurt too. It doesn't excuse it, but it helped me forgive. And I realized I couldn't let broken people keep me from God's family.
+                </div>
+            </div>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Church Hurt Processing</strong><br>
+                    In pairs, share (only what you're comfortable with):
+                    <ul>
+                        <li>A time church hurt you</li>
+                        <li>How it affected your faith</li>
+                        <li>What healing might look like</li>
+                    </ul>
+                    Remember: Listening is ministry. No fixing, just presence.
+                </div>
+            </div>
+            
+            <h3>4. What a Healthy Church Looks Like</h3>
+            
+            <p>Acts 2:42-47 gives us the blueprint:</p>
+            
+            <ul>
+                <li><strong>Teaching</strong> - Growing in truth together</li>
+                <li><strong>Fellowship</strong> - Doing life together (more than coffee and donuts)</li>
+                <li><strong>Breaking bread</strong> - Sharing meals and communion</li>
+                <li><strong>Prayer</strong> - Seeking God together</li>
+                <li><strong>Generosity</strong> - Sharing resources</li>
+                <li><strong>Worship</strong> - Praising God together</li>
+                <li><strong>Witness</strong> - People being added daily</li>
+            </ul>
+            
+            <h3>5. Finding Your Place in the Body</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Now you are the body of Christ, and each one of you is a part of it."
+                </div>
+                <div class="scripture-ref">- 1 Corinthians 12:27</div>
+            </div>
+            
+            <p>You're not just attending church; you ARE the church. You have a role:</p>
+            
+            <table>
+                <tr>
+                    <th>If you think...</th>
+                    <th>Remember...</th>
+                </tr>
+                <tr>
+                    <td>"I have nothing to offer"</td>
+                    <td>Every part of the body matters</td>
+                </tr>
+                <tr>
+                    <td>"I don't fit in"</td>
+                    <td>The body needs diversity</td>
+                </tr>
+                <tr>
+                    <td>"I'm too messed up"</td>
+                    <td>Church is for the broken</td>
+                </tr>
+                <tr>
+                    <td>"I've been hurt too much"</td>
+                    <td>Healing happens in community</td>
+                </tr>
+            </table>
+            
+            <h3>6. How to Choose a Church</h3>
+            
+            <p>Look for these essentials:</p>
+            <ul>
+                <li>Biblical teaching (not just motivational talks)</li>
+                <li>Authentic community (real relationships, not fake smiles)</li>
+                <li>Mission focus (serving beyond themselves)</li>
+                <li>Room for questions (doubt isn't punished)</li>
+                <li>Grace and truth (both, not either/or)</li>
+            </ul>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">What has kept you from fully engaging with church?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">What would church need to be like for you to say "I belong here"?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    If you're not connected to a church, visit one this week. If you are connected, reach out to someone who seems disconnected. Either way, practice being the church you wish existed—show grace, ask real questions, be authentic. The church becomes better when we become better.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 7 - Why Christianity and Not Something Else? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION SEVEN</div>
+                <div class="session-title">"Why Christianity and Not Something Else?"</div>
+                <div class="session-subtitle">Apologetics</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Equip participants to thoughtfully engage questions about faith<br>
+                    <strong>Key Challenge:</strong> Addressing pluralism and exclusivity claims with grace and logic<br>
+                    <strong>Prayer Focus:</strong> For wisdom and gentleness in defending the faith
+                </div>
+            </div>
+            
+            <h2>Opening: The Questions That Won't Go Away</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "What's the hardest question about Christianity a non-believer has asked you? How did you respond? How did you wish you could respond?"
+                </div>
+            </div>
+            
+            <p>"How can you believe there's only one way to God?" "What about people who never hear about Jesus?" "Isn't Christianity just another religion?" These questions aren't going away. In fact, they're getting louder.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    My Hindu friend asked me, "Why is your God better than mine?" I froze. Everything I wanted to say sounded arrogant or insensitive. I mumbled something about faith and changed the subject. That night, I realized I needed more than feelings—I needed reasons. Not to win arguments, but to genuinely help people understand why I believe what I believe.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: Reasons for the Hope We Have</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">Aren't all religions basically the same?</div>
+                <div class="question-item">How can Christianity claim to be the only way?</div>
+                <div class="question-item">What about those who never hear the gospel?</div>
+                <div class="question-item">Why does God allow suffering if He's good?</div>
+                <div class="question-item">How can we believe in God in a scientific age?</div>
+            </div>
+            
+            <h3>1. The Uniqueness of Christianity</h3>
+            
+            <p>All religions are NOT saying the same thing:</p>
+            
+            <table>
+                <tr>
+                    <th>Religion/Worldview</th>
+                    <th>Core Problem</th>
+                    <th>Solution</th>
+                    <th>Salvation</th>
+                </tr>
+                <tr>
+                    <td>Christianity</td>
+                    <td>Sin</td>
+                    <td>Grace through Christ</td>
+                    <td>Gift received</td>
+                </tr>
+                <tr>
+                    <td>Islam</td>
+                    <td>Disobedience</td>
+                    <td>Submission to Allah</td>
+                    <td>Earned by deeds</td>
+                </tr>
+                <tr>
+                    <td>Buddhism</td>
+                    <td>Suffering/Desire</td>
+                    <td>Enlightenment</td>
+                    <td>Self-achieved</td>
+                </tr>
+                <tr>
+                    <td>Hinduism</td>
+                    <td>Karma/Ignorance</td>
+                    <td>Liberation</td>
+                    <td>Many lifetimes</td>
+                </tr>
+                <tr>
+                    <td>Secular Humanism</td>
+                    <td>Ignorance</td>
+                    <td>Education/Progress</td>
+                    <td>Self-improvement</td>
+                </tr>
+            </table>
+            
+            <p>Christianity alone says: You can't save yourself. God saves you.</p>
+            
+            <h3>2. The Exclusivity Problem</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Jesus answered, 'I am the way and the truth and the life. No one comes to the Father except through me.'"
+                </div>
+                <div class="scripture-ref">- John 14:6</div>
+            </div>
+            
+            <p>This sounds arrogant until you realize EVERY worldview is exclusive:</p>
+            
+            <ul>
+                <li>Atheists exclude the existence of God</li>
+                <li>Muslims exclude the Trinity</li>
+                <li>Buddhists exclude the eternal soul</li>
+                <li>Relativists exclude absolute truth (which is itself an absolute claim)</li>
+            </ul>
+            
+            <p>The question isn't "Is it exclusive?" but "Is it true?"</p>
+            
+            <h3>3. Evidence for God's Existence</h3>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Building Your Case</strong><br>
+                    Discuss these arguments for God's existence:
+                    <ul>
+                        <li><strong>Cosmological:</strong> Everything that begins has a cause. The universe began. Therefore...</li>
+                        <li><strong>Design:</strong> The universe's fine-tuning suggests a Designer</li>
+                        <li><strong>Moral:</strong> Objective morals require a moral Lawgiver</li>
+                        <li><strong>Existential:</strong> Our longing for meaning points beyond materialism</li>
+                        <li><strong>Historical:</strong> Jesus' resurrection is the best explanation of the facts</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>4. The Problem of Evil</h3>
+            
+            <p>This is the big one. If God is good and all-powerful, why is there evil?</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    When my friend's child died, she asked me, "Where was your God?" I had no neat answer. I still don't. But I realized that Christianity doesn't promise the absence of suffering—it promises presence IN suffering. The God who allows pain also entered pain. The cross doesn't explain evil, but it shows God isn't distant from it.
+                </div>
+            </div>
+            
+            <p>Consider:</p>
+            <ul>
+                <li>Free will requires the possibility of evil</li>
+                <li>We see only a fraction of the picture</li>
+                <li>God can bring good from evil (doesn't make evil good)</li>
+                <li>The alternative—no God—doesn't eliminate evil, just eliminates hope</li>
+            </ul>
+            
+            <h3>5. Science and Faith</h3>
+            
+            <p>Science and faith answer different questions:</p>
+            
+            <table>
+                <tr>
+                    <th>Science Asks</th>
+                    <th>Faith Asks</th>
+                </tr>
+                <tr>
+                    <td>How?</td>
+                    <td>Why?</td>
+                </tr>
+                <tr>
+                    <td>What happens?</td>
+                    <td>What does it mean?</td>
+                </tr>
+                <tr>
+                    <td>What are the mechanics?</td>
+                    <td>What is the purpose?</td>
+                </tr>
+                <tr>
+                    <td>How does the universe work?</td>
+                    <td>Why is there a universe?</td>
+                </tr>
+            </table>
+            
+            <p>Many great scientists were Christians: Newton, Kepler, Pascal, Faraday, Mendel, Pasteur, Collins...</p>
+            
+            <h3>6. Those Who Haven't Heard</h3>
+            
+            <p>What about people who never hear about Jesus? Consider:</p>
+            
+            <ul>
+                <li>God is just—He won't judge unfairly</li>
+                <li>General revelation—creation and conscience reveal God (Romans 1:20)</li>
+                <li>God knows every heart and situation</li>
+                <li>Our job is to share, not to judge who's in or out</li>
+                <li>The question for us: What are WE doing with what we've heard?</li>
+            </ul>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">Which objection to Christianity do you personally struggle with most?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">How can you share your faith without being pushy or judgmental?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Have a respectful conversation with someone who believes differently than you. Don't try to convert them—just listen and understand their perspective. Ask questions. Share your story if appropriate. The goal isn't to win an argument but to build a bridge.
+                </div>
+            </div>
+        </div>
+        
+        <!-- SESSION 8 - What Happens Next? -->
+        <div class="new-section">
+            <div class="session-header">
+                <div class="session-number">SESSION EIGHT</div>
+                <div class="session-title">"What Happens Next?"</div>
+                <div class="session-subtitle">Eschatology & Christian Living</div>
+            </div>
+            
+            <div class="leaders-note">
+                <div class="leaders-content">
+                    <strong>Time:</strong> 90 minutes<br>
+                    <strong>Goal:</strong> Connect future hope with present living<br>
+                    <strong>Key Challenge:</strong> Moving beyond end-times obsession to practical discipleship<br>
+                    <strong>Prayer Focus:</strong> For hope in Christ's return and wisdom for daily faithfulness
+                </div>
+            </div>
+            
+            <h2>Opening: The End That's Really a Beginning</h2>
+            
+            <div class="discussion-starter">
+                <div class="discussion-question">
+                    "When you think about eternity, what excites you? What scares you? What confuses you?"
+                </div>
+            </div>
+            
+            <p>Some Christians are obsessed with the end times—charts, timelines, predictions. Others ignore it completely. But what if understanding our future actually changes how we live today?</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I grew up terrified of the rapture. Every time my parents weren't home when expected, I thought I'd been left behind. The fear was paralyzing. Then someone showed me that eschatology (end times) isn't about fear—it's about hope. It's not about escaping earth but about heaven coming to earth. That changed everything about how I view both the future and today.
+                </div>
+            </div>
+            
+            <h2>Core Teaching: Living Between the Already and Not Yet</h2>
+            
+            <h3>Key Questions We're Addressing:</h3>
+            
+            <div class="honest-questions">
+                <div class="question-item">What happens when we die?</div>
+                <div class="question-item">Will Jesus really come back?</div>
+                <div class="question-item">What about hell? Is it real?</div>
+                <div class="question-item">How should eternity affect how I live now?</div>
+                <div class="question-item">What's our purpose until He returns?</div>
+            </div>
+            
+            <h3>1. The Big Picture: God's Story</h3>
+            
+            <p>The Bible tells one story in four acts:</p>
+            
+            <table>
+                <tr>
+                    <th>Act</th>
+                    <th>Description</th>
+                    <th>Key Truth</th>
+                </tr>
+                <tr>
+                    <td>Creation</td>
+                    <td>God makes everything good</td>
+                    <td>We were made for paradise</td>
+                </tr>
+                <tr>
+                    <td>Fall</td>
+                    <td>Sin breaks everything</td>
+                    <td>This isn't how it should be</td>
+                </tr>
+                <tr>
+                    <td>Redemption</td>
+                    <td>Jesus restores</td>
+                    <td>Rescue is available now</td>
+                </tr>
+                <tr>
+                    <td>Restoration</td>
+                    <td>All things made new</td>
+                    <td>Eden restored and better</td>
+                </tr>
+            </table>
+            
+            <p>We're living in Act 3, waiting for Act 4.</p>
+            
+            <h3>2. What Happens When We Die?</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "We are confident, I say, and would prefer to be away from the body and at home with the Lord."
+                </div>
+                <div class="scripture-ref">- 2 Corinthians 5:8</div>
+            </div>
+            
+            <p>For believers:</p>
+            <ul>
+                <li>Immediate: Present with the Lord</li>
+                <li>Intermediate: Waiting for resurrection</li>
+                <li>Ultimate: New body, new earth, eternal life</li>
+            </ul>
+            
+            <h3>3. The Return of Christ</h3>
+            
+            <p>Christians disagree on timing, but all agree:</p>
+            <ul>
+                <li>Jesus WILL return physically</li>
+                <li>It will be visible and undeniable</li>
+                <li>Justice will be established</li>
+                <li>All things will be made new</li>
+            </ul>
+            
+            <p>Stop trying to figure out WHEN. Focus on being ready.</p>
+            
+            <h3>4. The Hard Truth About Hell</h3>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    I hate the doctrine of hell. I wish it wasn't real. But Jesus talked about it more than anyone else in Scripture. Here's what helps me: Hell is not God sending people away—it's God finally giving people what they've chosen: life without Him. C.S. Lewis said, "The doors of hell are locked from the inside." God doesn't want anyone there, which is why Jesus came.
+                </div>
+            </div>
+            
+            <h3>5. Heaven: Better Than We Imagine</h3>
+            
+            <p>Heaven isn't:</p>
+            <ul>
+                <li>Floating on clouds playing harps</li>
+                <li>An eternal church service</li>
+                <li>Boring perfection</li>
+            </ul>
+            
+            <p>Heaven IS:</p>
+            <ul>
+                <li>New heavens and new earth (physical, real)</li>
+                <li>Perfect relationship with God and others</li>
+                <li>Meaningful work without frustration</li>
+                <li>All sad things becoming untrue</li>
+                <li>Joy beyond current comprehension</li>
+            </ul>
+            
+            <h3>6. How Then Should We Live?</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Since everything will be destroyed in this way, what kind of people ought you to be? You ought to live holy and godly lives as you look forward to the day of God."
+                </div>
+                <div class="scripture-ref">- 2 Peter 3:11-12</div>
+            </div>
+            
+            <p>Eternity changes everything:</p>
+            
+            <table>
+                <tr>
+                    <th>If eternity is real...</th>
+                    <th>Then today...</th>
+                </tr>
+                <tr>
+                    <td>People last forever</td>
+                    <td>Relationships matter most</td>
+                </tr>
+                <tr>
+                    <td>Justice is coming</td>
+                    <td>We can forgive now</td>
+                </tr>
+                <tr>
+                    <td>Rewards are eternal</td>
+                    <td>Sacrifice makes sense</td>
+                </tr>
+                <tr>
+                    <td>This life isn't all</td>
+                    <td>Suffering has perspective</td>
+                </tr>
+                <tr>
+                    <td>Jesus is returning</td>
+                    <td>We live with urgency</td>
+                </tr>
+            </table>
+            
+            <div class="group-activity">
+                <div class="activity-content">
+                    <strong>Activity: Life Audit</strong><br>
+                    If Jesus returned next week, what would you:
+                    <ul>
+                        <li>Wish you had done?</li>
+                        <li>Wish you had said?</li>
+                        <li>Wish you had stopped doing?</li>
+                        <li>Be proud of?</li>
+                        <li>Be embarrassed about?</li>
+                    </ul>
+                    Now: What's stopping you from making those changes today?
+                </div>
+            </div>
+            
+            <h3>7. Your Mission Until He Comes</h3>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit, and teaching them to obey everything I have commanded you."
+                </div>
+                <div class="scripture-ref">- Matthew 28:19-20</div>
+            </div>
+            
+            <p>We're not waiting around. We're:</p>
+            <ul>
+                <li>Making disciples (not just converts)</li>
+                <li>Serving the least of these</li>
+                <li>Being salt and light</li>
+                <li>Working for justice</li>
+                <li>Building God's kingdom</li>
+            </ul>
+            
+            <div class="personal-reflection">
+                <div class="reflection-prompt">How does believing in eternity change how you view your current struggles?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-prompt">What would you do differently if you really believed Jesus was returning?</div>
+                <div class="reflection-lines"></div>
+                <div class="reflection-lines"></div>
+            </div>
+            
+            <div class="take-home">
+                <div class="take-home-title">This Week's Challenge</div>
+                <div class="take-home-content">
+                    Write a letter to yourself one year from now. Include: what you've learned in this study, what you want to change, what you hope to become, and how you want to live in light of eternity. Seal it. Open it next year. Start living today like eternity matters—because it does.
+                </div>
+            </div>
+            
+            <div class="prayer-box">
+                <div class="prayer-text">
+                    Lord Jesus, You promised You're coming back. Help us live ready—not in fear but in hope. Give us urgency without panic, perspective without apathy. May we invest in what lasts: Your kingdom, Your people, Your mission. Until You return or call us home, make us faithful. Even so, come Lord Jesus. Amen.
+                </div>
+            </div>
+        </div>
+        
+        <!-- CLOSING SECTION -->
+        <div class="new-section">
+            <h1>The Journey Continues</h1>
+            
+            <p>Well, here we are. Eight sessions of wrestling with the big questions of faith. If you've made it this far, you've shown incredible courage. You've refused to settle for shallow answers. You've been willing to examine your faith, question it, and hopefully, see it grow stronger.</p>
+            
+            <div class="been-there-box">
+                <div class="been-there-content">
+                    As I write this conclusion, I'm reminded that I'm still on this journey with you. Just last week, I had a moment of doubt that shook me. I prayed, and it felt like nothing. I read Scripture, and it felt dry. But you know what? I kept going. Not because I felt like it, but because I've learned that faith isn't a feeling—it's a choice. And I choose to keep holding on, one day at a time.
+                </div>
+            </div>
+            
+            <h2>What We've Discovered Together</h2>
+            
+            <p>Through these eight sessions, we've explored:</p>
+            
+            <ol>
+                <li><strong>God is bigger than our boxes</strong> - and more loving than we dared hope</li>
+                <li><strong>Jesus is more than a teacher</strong> - He's the God who stepped into our mess</li>
+                <li><strong>The Holy Spirit is real</strong> - not just an idea or feeling</li>
+                <li><strong>The Bible can be trusted</strong> - even when we don't understand everything</li>
+                <li><strong>Salvation is by grace</strong> - we can stop trying to earn what's freely given</li>
+                <li><strong>The Church is messy but essential</strong> - we need each other</li>
+                <li><strong>Christianity is unique</strong> - not just another path among many</li>
+                <li><strong>Eternity changes everything</strong> - how we live now matters forever</li>
+            </ol>
+            
+            <h2>For Leaders: Your Ongoing Role</h2>
+            
+            <p>If you've been leading this study, you know the weight of guiding others through these deep waters. Remember:</p>
+            
+            <ul>
+                <li>You don't need to have all the answers</li>
+                <li>Your own struggles and doubts make you more effective, not less</li>
+                <li>The goal isn't perfect theology but growing relationship with God</li>
+                <li>Every question asked is a step toward deeper faith</li>
+                <li>Your vulnerability gives others permission to be real</li>
+            </ul>
+            
+            <h2>For Participants: Your Next Steps</h2>
+            
+            <div class="weekly-challenge">
+                <div class="challenge-title">Moving Forward</div>
+                <div class="challenge-item">1. Keep asking questions - they're signs of a living faith</div>
+                <div class="challenge-item">2. Find a mentor who's further along but still growing</div>
+                <div class="challenge-item">3. Start sharing what you've learned with someone else</div>
+                <div class="challenge-item">4. Develop daily practices that anchor you in truth</div>
+                <div class="challenge-item">5. Give yourself grace for the journey ahead</div>
+            </div>
+            
+            <h2>A Final Thought on Being Anchored</h2>
+            
+            <p>An anchor doesn't prevent the storm. It doesn't stop the waves. What it does is keep you from drifting. It holds you steady when everything else is chaotic.</p>
+            
+            <p>That's what theological foundation does. It doesn't answer every question. It doesn't remove every doubt. But it keeps you connected to what's true when feelings fail, when circumstances scream otherwise, when doubts assault your mind.</p>
+            
+            <div class="scripture-box">
+                <div class="scripture-text">
+                    "We have this hope as an anchor for the soul, firm and secure."
+                </div>
+                <div class="scripture-ref">- Hebrews 6:19</div>
+            </div>
+            
+            <h2>My Prayer for You</h2>
+            
+            <div class="prayer-box">
+                <div class="prayer-text">
+                    Father, thank You for these brave souls who have wrestled with hard questions. Thank You that You're not threatened by our doubts or put off by our struggles. Continue what You've started in each person who's journeyed through these sessions. When the waves come—and they will—may they find themselves anchored in Your truth. When doubts return—and they might—may they remember that You're bigger than their questions. Give them courage to keep growing, wisdom to keep learning, and grace to keep going. May they be anchored not in perfect understanding but in Your perfect love. In Jesus' name, Amen.
+                </div>
+            </div>
+            
+            <h2>Stay Connected</h2>
+            
+            <p>This isn't the end—it's the beginning. Keep the conversation going. Keep wrestling. Keep growing. And remember, you're not alone in this journey.</p>
+            
+            <p style="text-align: center; margin-top: 40px;">
+                <em>"I still have doubts. I still question. I am still wrestling with things in my life.<br>
+                But at the same time, I'm holding onto God one day at a time."</em><br><br>
+                <strong>And that's enough.</strong>
+            </p>
+            
+            <div class="divider">⚓ ⚓ ⚓</div>
+            
+            <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; border-radius: 20px; margin-top: 40px;">
+                <h2 style="color: white; margin-bottom: 20px;">You Are Anchored</h2>
+                <p style="font-size: 1.2em; line-height: 1.8;">
+                    Not in your perfect faith, but in His perfect faithfulness.<br>
+                    Not in having all the answers, but in knowing the One who does.<br>
+                    Not in never doubting, but in always returning.<br><br>
+                    <strong style="font-size: 1.3em;">Hold fast. You're anchored.</strong>
+                </p>
+                <p style="margin-top: 30px;">
+                    <em>- Cleon Alleyne</em>
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px; padding: 30px; background: #f9fafb; border-radius: 15px;">
+                <p style="font-size: 0.9em; color: #6b7280;">
+                    <strong>Anchored: Building Your Theological Foundation</strong><br>
+                    An 8-Week Journey for Young Believers<br>
+                    © Cleon Alleyne<br><br>
+                    <em>For additional resources, leader guides, or to share your story<br>
+                    of wrestling with faith, connect at [your contact info]</em>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
